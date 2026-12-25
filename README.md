@@ -1,4 +1,4 @@
-﻿# Animess
+# Animess
 
 Набор userscript'ов для AnimeStars / Animesss. В репозитории два варианта:
 
