@@ -24,7 +24,7 @@
   if (!/^\/clubs\/boost(?:\/|$)/.test(location.pathname)) return;
 
   // ═══ НАСТРОЙКИ ═══ (чтение из панели настроек Master UI, ключи ch_set_*)
-  const _num = (k, d) => { try { const v = Number(localStorage.getItem(k)); return Number.isFinite(v) ? v : d; } catch { return d; } };
+  const _num = (k, d) => { try { const raw = localStorage.getItem(k); if (raw === null || raw === '') return d; const v = Number(raw); return Number.isFinite(v) ? v : d; } catch { return d; } };
   const _bool = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === 'true'; } catch { return d; } };
   const CFG = {
     delayAfterRefreshSec: _num('ch_set_delay_after_refresh', 0.1),   // после «Обновить карту» → перед «Внести»

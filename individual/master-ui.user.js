@@ -1053,7 +1053,7 @@ const startApp = (CH) => {
     const loadSettingsIntoPanel = (panel) => {
         const g = (id, def) => { try { const v = localStorage.getItem(id); return v !== null ? v : def; } catch { return def; }; };
         const gb = (id, def) => { try { const v = localStorage.getItem(id); return v !== null ? v === 'true' : def; } catch { return def; }; };
-        const gn = (id, def) => { try { const v = Number(localStorage.getItem(id)); return Number.isFinite(v) ? v : def; } catch { return def; }; };
+        const gn = (id, def) => { try { const raw = localStorage.getItem(id); if (raw === null || raw === '') return def; const v = Number(raw); return Number.isFinite(v) ? v : def; } catch { return def; }; };
 
         $('#chSetSkipEmpty', panel).checked = gb('ch_set_skip_empty', false);
         $('#chSetDelay', panel).value = gn('ch_set_delay', 0.2);

@@ -1484,7 +1484,7 @@ const startApp = (CH) => {
     const loadSettingsIntoPanel = (panel) => {
         const g = (id, def) => { try { const v = localStorage.getItem(id); return v !== null ? v : def; } catch { return def; }; };
         const gb = (id, def) => { try { const v = localStorage.getItem(id); return v !== null ? v === 'true' : def; } catch { return def; }; };
-        const gn = (id, def) => { try { const v = Number(localStorage.getItem(id)); return Number.isFinite(v) ? v : def; } catch { return def; }; };
+        const gn = (id, def) => { try { const raw = localStorage.getItem(id); if (raw === null || raw === '') return def; const v = Number(raw); return Number.isFinite(v) ? v : def; } catch { return def; }; };
 
         $('#chSetSkipEmpty', panel).checked = gb('ch_set_skip_empty', false);
         $('#chSetDelay', panel).value = gn('ch_set_delay', 0.2);
@@ -3359,7 +3359,7 @@ if (document.body) boot(); else document.addEventListener('DOMContentLoaded', bo
   if (!/^\/clubs\/boost(?:\/|$)/.test(location.pathname)) return;
 
   // ═══ НАСТРОЙКИ ═══ (чтение из панели настроек Master UI, ключи ch_set_*)
-  const _num = (k, d) => { try { const v = Number(localStorage.getItem(k)); return Number.isFinite(v) ? v : d; } catch { return d; } };
+  const _num = (k, d) => { try { const raw = localStorage.getItem(k); if (raw === null || raw === '') return d; const v = Number(raw); return Number.isFinite(v) ? v : d; } catch { return d; } };
   const _bool = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === 'true'; } catch { return d; } };
   const CFG = {
     delayAfterRefreshSec: _num('ch_set_delay_after_refresh', 0.1),   // после «Обновить карту» → перед «Внести»
