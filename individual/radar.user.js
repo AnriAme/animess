@@ -292,7 +292,7 @@ function installHooks() {
 function applyVars() {
     const d = settings.dimStrength / 100;
     document.documentElement.style.setProperty('--chd-dimval', String(1 - d));
-    document.documentElement.style.setProperty('--chd-hatch', `repeating-linear-gradient(45deg, rgba(0,0,0,${d}) 0, rgba(0,0,0,${d}) 2px, transparent 2px, transparent 4px)`);
+    document.documentElement.style.setProperty('--chd-hatch', `repeating-linear-gradient(45deg, rgba(0,0,0,${d}) 0, rgba(0,0,0,${d}) 2px, transparent 2px, transparent 4px), repeating-linear-gradient(135deg, rgba(0,0,0,${d}) 0, rgba(0,0,0,${d}) 2px, transparent 2px, transparent 4px)`);
 }
 function decorate(el) {
     // v2.2.2: не затемняем нативные контролы (кнопки «Купить» несут data-card-id) и не метим карты на обмене

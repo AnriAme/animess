@@ -185,6 +185,10 @@
 
   // ═══ ОСНОВНОЙ ЦИКЛ ДОНАТА ═══
   async function runDonate() {
+    // В объединённом скрипте (document-start) ждём готовности DOM, чтобы не крутить цикл вхолостую
+    if (document.readyState === 'loading') {
+      await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+    }
     initDock();
 
     // Если ещё не время — ждём начала окна 21:01
@@ -227,6 +231,10 @@
       if (refreshBtn) {
         refreshBtn.click();
         await sleep(CFG.delayAfterRefreshSec);
+      } else if (!document.querySelector(SEL_CONTRIBUTE)) {
+        // Кнопок ещё нет на странице — ждём, чтобы не крутить цикл вхолостую
+        await sleep(0.15);
+        continue;
       }
 
       // 2. Внести карту
