@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         CH Club Donator
-// @namespace    hermes-anime
+// @namespace    animesss.tv
 // @version      1.0.0
 // @description  Клубный донатор: Обновить карту + Внести карту на /clubs/boost/. Окно работы 21:01–21:30 МСК. Клубный лимит 800. Стекло-UI в доке Master UI. Без пауз на 502.
-// @author       Hermes-Anime
+// @author       AnriAme
 // @match        https://animesss.tv/clubs/boost*
 // @match        https://animesss.com/clubs/boost*
 // @match        https://asstars.tv/clubs/boost*
