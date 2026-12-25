@@ -2,8 +2,8 @@
 
 Набор userscript'ов для AnimeStars / Animesss. В репозитории два варианта:
 
-- **`animess.user.js`** — единый скрипт «всё в одном» для публикации на GreasyFork: ядро, рейтинг карт, док-панель, Radar дублей, Просветление, Лабиринт и клубный донатор. **Рекомендуется для обычной установки.**
-- **`scripts/`** — 7 отдельных скриптов (модулей) для продвинутых пользователей и разработки.
+- **`animess.user.js`** — один скрипт, в который входит всё: ядро, рейтинг карт, док-панель, Radar дублей, Просветление, Лабиринт и клубный донатор. **Рекомендуется для обычной установки.**
+- **`scripts/`** — каждый модуль отдельно: 7 отдельных скриптов (для продвинутых пользователей и разработки).
 
 ## Установка (единый скрипт)
 
@@ -82,8 +82,8 @@ MIT
 
 A collection of userscripts for AnimeStars / Animesss. The repository has two variants:
 
-- **`animess.user.js`** — the all-in-one script for publishing on GreasyFork: core, card rating, dock panel, duplicate Radar, Enlightenment, Labyrinth and the club donator. **Recommended for regular installation.**
-- **`scripts/`** — 7 standalone scripts (modules) for advanced users and development.
+- **`animess.user.js`** — one script that includes everything: core, card rating, dock panel, duplicate Radar, Enlightenment, Labyrinth and the club donator. **Recommended for regular installation.**
+- **`scripts/`** — each module separately: 7 standalone scripts (for advanced users and development).
 
 ## Installation (single script)
 
