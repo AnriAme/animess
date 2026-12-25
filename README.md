@@ -9,7 +9,7 @@
 
 Установите один файл — `animess.user.js`. Больше ничего ставить не нужно: внутри уже есть ядро, все модули и клубный донатор.
 
-- **GreasyFork:** ссылка появится после публикации единого скрипта
+- **GreasyFork:** https://greasyfork.org/ru/scripts/612885-animess
 - **Raw-файл:** `https://raw.githubusercontent.com/AnriAme/animess/main/animess.user.js`
 - Откройте raw-ссылку в браузере с установленным Tampermonkey или Violentmonkey — менеджер скриптов предложит установку.
 
@@ -89,7 +89,7 @@ A collection of userscripts for AnimeStars / Animesss. The repository has two va
 
 Install one file — `animess.user.js`. Nothing else is needed: the core, all modules and the club donator are already inside.
 
-- **GreasyFork:** link will be added after the single script is published
+- **GreasyFork:** https://greasyfork.org/ru/scripts/612885-animess
 - **Raw file:** `https://raw.githubusercontent.com/AnriAme/animess/main/animess.user.js`
 - Open the raw link in a browser with Tampermonkey or Violentmonkey installed — the userscript manager will offer to install it.
 
