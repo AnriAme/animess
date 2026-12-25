@@ -75,3 +75,83 @@ Club Booster в набор не входит: для взноса карт ис�
 ## Лицензия
 
 MIT
+
+---
+
+# Animess (English)
+
+A collection of userscripts for AnimeStars / Animesss. The repository has two variants:
+
+- **`animess.user.js`** — the all-in-one script for publishing on GreasyFork: core, card rating, dock panel, duplicate Radar, Enlightenment, Labyrinth and the club donator. **Recommended for regular installation.**
+- **`scripts/`** — 7 standalone scripts (modules) for advanced users and development.
+
+## Installation (single script)
+
+Install one file — `animess.user.js`. Nothing else is needed: the core, all modules and the club donator are already inside.
+
+- **GreasyFork:** link will be added after the single script is published
+- **Raw file:** `https://raw.githubusercontent.com/AnriAme/animess/main/animess.user.js`
+- Open the raw link in a browser with Tampermonkey or Violentmonkey installed — the userscript manager will offer to install it.
+
+## What the single script does
+
+| Module | What it does |
+|--------|--------------|
+| **CH Core** | Core: storage, module registry, request scheduler with 502 error protection. |
+| **CH Cards** | Card evaluation: temperature, S–D rating, cache of demand, trades and owners. |
+| **CH Master UI** | Dock panel: ratings, trade sniper, Enlightenment, settings panel ⚙️. |
+| **CH Radar** | Collection index and duplicate dimming: grid (45° both ways) and a red outlined checkmark ✓. |
+| **CH Enlightenment** | Enlightenment with progress saved between page reloads. |
+| **CH Labyrinth** | Quiz helper: answer base, search across 11 sources, highlighting, auto-click. |
+| **CH Club Donator** | Card donation to the club on `/clubs/boost/`: "Refresh card" → "Donate card". Work window 21:01–21:30 Minsk time, limit 800 cards. |
+
+Club Booster is not included: only **Club Donator** is used for card donation (a dock button with a counter of donated cards).
+
+## Settings
+
+All settings are collected in one place: the **CH Master UI** dock → **⚙️** button.
+
+- **Club** — card limit, delays, skip empty cards;
+- **Radar** — enable/disable, dim strength (80% by default), auto-sync, live mode, nick, the "🔄 Sync collection" button with a progress bar;
+- **Labyrinth** — enable/disable, web search, auto-answer;
+- **Telegram** — token and chat for notifications.
+
+## Radar — how to use
+
+1. Open the dock → **⚙️** → **Radar** section.
+2. Click **"🔄 Sync collection"** and wait for the progress to finish.
+3. Open someone else's collection, trade, pack or labyrinth — cards that are already in your collection will be dimmed with a grid and marked with a red outlined checkmark ✓ in the top-right corner.
+4. Hover the mouse over a card — the dimming and the checkmark disappear and the card becomes fully visible.
+
+## Card donation to the club
+
+The club donator works on the `/clubs/boost/` page within the **21:01–21:30 Minsk time** window, with a club limit of **800** cards. The donator button is in the Master UI dock and shows a counter of donated cards.
+
+## Standalone scripts (`scripts/`)
+
+These 7 files are not needed for regular installation — they exist for development and for those who want to install modules separately.
+
+| File | Name | Requires CH Core |
+|------|------|------------------|
+| `scripts/core.user.js` | CH Core | — |
+| `scripts/cards.user.js` | CH Cards | Yes |
+| `scripts/master-ui.user.js` | CH Master UI | Yes |
+| `scripts/radar.user.js` | CH Radar (also needs Master UI for sync) | Yes |
+| `scripts/enlightenment.user.js` | CH Enlightenment | Yes |
+| `scripts/labyrinth.user.js` | CH Labyrinth | Yes |
+| `scripts/club-donator.user.js` | CH Club Donator | No (works without Core) |
+
+When installing separately, install **CH Core** first, then the other modules. The single `animess.user.js` already contains all of them together.
+
+## Requirements
+
+- A browser with a userscript manager: **Tampermonkey** or **Violentmonkey**.
+- When installing from GreasyFork, allow the script access to the domains `animesss.tv`, `animesss.com`, `asstars.tv`, `astars.club`, `asstars.club`, `animestars.org` and to external sources for Labyrinth search.
+
+## For developers
+
+The single `animess.user.js` is built from the sources by the `release/build-release.py` script (`build_suite` function). The standalone modules in `scripts/` are ready-made builds for reference.
+
+## License
+
+MIT
